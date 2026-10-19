@@ -33,5 +33,11 @@
     "tailwindcss": "^4.3.3",
     "typescript": "^5.4.5",
     "vite": "^6.4.4"
+  },
+  "overrides": {
+    "@grpc/grpc-js": "1.13.7"
+  },
+  "//": {
+    "overrides": "@grpc/grpc-js: @firebase/firestore pins ~1.9.0 which is vulnerable (GHSA-m9gg-hp2v-232j, GHSA-f596-whhp-79r4); 1.13.7 is the first patched line and is API-compatible. Remove when @firebase/firestore moves off ~1.9.0."
   }
 }
