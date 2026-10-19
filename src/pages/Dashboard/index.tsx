@@ -47,7 +47,7 @@ const Dashboard: React.FC = () => {
       setTimeout(() => {
         setMessage(null);
       }, 2000);
-    } catch (error) {
+    } catch {
       setMessage("Failed to refresh account data. Please try again.");
     } finally {
       setRefreshing(false);

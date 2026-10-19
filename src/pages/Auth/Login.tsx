@@ -26,7 +26,8 @@ const Login: React.FC = () => {
     try {
       await login(email, password);
       navigate('/dashboard');
-    } catch (err: any) {
+    } catch (err: unknown) {
+      const code = (err as { code?: string }).code ?? '';
       // Map Firebase error codes to user-friendly messages
       const errorMessages: { [key: string]: string } = {
         'auth/invalid-email': 'Invalid email address.',
@@ -36,7 +37,7 @@ const Login: React.FC = () => {
         'auth/too-many-requests': 'Too many login attempts. Please try again later.'
       };
 
-      const errorMessage = errorMessages[err.code] || 'Login failed. Please try again.';
+      const errorMessage = errorMessages[code] || 'Login failed. Please try again.';
       setError(errorMessage);
     } finally {
       setIsLoading(false);

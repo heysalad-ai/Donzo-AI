@@ -97,19 +97,20 @@ const MonzoCallback: React.FC = () => {
         // Reset wait time for next stage
         setWaitTime(10); 
         setStage('token-received');
-      } catch (error: any) {
+      } catch (error: unknown) {
         console.error('[Monzo Auth] Token exchange error:', error);
+        const description = (error as { response?: { data?: { error_description?: string } } }).response?.data?.error_description;
         
-        if (error.response?.data?.error_description === 'Authorization code has been used') {
+        if (description === 'Authorization code has been used') {
           setErrorMessage('Your authorization code has already been used. Please try connecting again.');
         } else {
-          setErrorMessage(error.response?.data?.error_description || error.message || 'Failed to exchange authorization code for token');
+          setErrorMessage(description || (error instanceof Error && error.message) || 'Failed to exchange authorization code for token');
         }
         setStage('error');
       }
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error('[Monzo Auth] Error in token exchange process:', error);
-      setErrorMessage(error.message || 'An unexpected error occurred');
+      setErrorMessage((error instanceof Error && error.message) || 'An unexpected error occurred');
       setStage('error');
     }
   };

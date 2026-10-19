@@ -41,7 +41,8 @@ const Signup: React.FC = () => {
     try {
       await signup(email, password);
       navigate('/dashboard');
-    } catch (err: any) {
+    } catch (err: unknown) {
+      const code = (err as { code?: string }).code ?? '';
       // Map Firebase error codes to user-friendly messages
       const errorMessages: { [key: string]: string } = {
         'auth/email-already-in-use': 'Email address is already in use.',
@@ -50,7 +51,7 @@ const Signup: React.FC = () => {
         'auth/operation-not-allowed': 'Account creation is currently disabled.',
       };
 
-      const errorMessage = errorMessages[err.code] || 'Signup failed. Please try again.';
+      const errorMessage = errorMessages[code] || 'Signup failed. Please try again.';
       setError(errorMessage);
     } finally {
       setIsLoading(false);

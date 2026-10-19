@@ -1,6 +1,17 @@
 // src/services/monzoService.ts
 import axios from 'axios';
 
+export interface MonzoBalance {
+  balance: number;
+  total_balance: number;
+  currency: string;
+  spend_today: number;
+}
+
+export interface MonzoTransactionsResponse {
+  transactions: Record<string, unknown>[];
+}
+
 // Define interfaces for better type safety
 interface TokenResponse {
   access_token: string;
@@ -266,7 +277,7 @@ class MonzoAuthService {
    * @param {string} accessToken Monzo access token
    * @returns {Promise<any>} Balance information
    */
-  async getAccountBalance(accountId: string, accessToken: string): Promise<any> {
+  async getAccountBalance(accountId: string, accessToken: string): Promise<MonzoBalance> {
     console.log('[Monzo Service] Fetching balance for account:', accountId);
     
     try {
@@ -300,7 +311,7 @@ class MonzoAuthService {
    * @param {number} [limit=20] Maximum number of transactions to return
    * @returns {Promise<any>} Transaction data
    */
-  async getTransactions(accountId: string, accessToken: string, limit = 20): Promise<any> {
+  async getTransactions(accountId: string, accessToken: string, limit = 20): Promise<MonzoTransactionsResponse> {
     console.log('[Monzo Service] Fetching transactions for account:', accountId);
     
     try {
